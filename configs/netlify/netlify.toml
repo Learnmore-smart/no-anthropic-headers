@@ -1,0 +1,16 @@
+# Netlify configuration wiring the no-anthropic edge function.
+# Bots covered: ClaudeBot, Claude-User, Claude-SearchBot, Claude-Agent, anthropic-ai, claude-web, claude-code/
+
+[build]
+  publish = "."
+
+[[edge_functions]]
+  path = "/*"
+  function = "no-anthropic"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    TDM-Reservation = "1"
+    X-Robots-Tag = "noai, noimageai"
+    Link = "<https://github.com/Learnmore-smart/mitna>; rel=\"license\""

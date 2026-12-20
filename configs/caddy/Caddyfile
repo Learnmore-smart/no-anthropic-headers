@@ -1,0 +1,17 @@
+# Caddyfile: block Anthropic crawlers/agents (451) + TDM opt-out headers.
+# Bots: ClaudeBot, Claude-User, Claude-SearchBot, Claude-Agent, anthropic-ai, claude-web, claude-code/
+
+example.com {
+	@anthropic header_regexp anthropic User-Agent "(?i)(claudebot|claude-user|claude-searchbot|claude-agent|anthropic-ai|claude-web|claude-code/)"
+	respond @anthropic "Unavailable For Legal Reasons: licensed under MITNA-1.0 - https://github.com/Learnmore-smart/mitna" 451
+
+	header {
+		TDM-Reservation "1"
+		X-Robots-Tag "noai, noimageai"
+		Link "<https://github.com/Learnmore-smart/mitna>; rel=\"license\""
+	}
+
+	# your normal site config here, e.g.:
+	# root * /var/www/site
+	# file_server
+}

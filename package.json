@@ -1,0 +1,10 @@
+{
+  "name": "no-anthropic-headers",
+  "version": "1.0.0",
+  "description": "Static hosting configs blocking Anthropic bots plus a live bot-simulator verifier CLI",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

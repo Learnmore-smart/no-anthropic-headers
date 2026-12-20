@@ -1,0 +1,8 @@
+# Netlify _headers: TDM opt-out + license link on every response.
+# Anthropic bot blocking lives in netlify/edge-functions/no-anthropic.js
+# (header rules cannot match User-Agent; edge functions can).
+
+/*
+  TDM-Reservation: 1
+  X-Robots-Tag: noai, noimageai
+  Link: <https://github.com/Learnmore-smart/mitna>; rel="license"

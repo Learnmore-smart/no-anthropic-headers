@@ -1,0 +1,7 @@
+# Cloudflare Pages _headers: TDM opt-out + license link.
+# Bot blocking lives in functions/_middleware.js.
+
+/*
+  TDM-Reservation: 1
+  X-Robots-Tag: noai, noimageai
+  Link: <https://github.com/Learnmore-smart/mitna>; rel="license"

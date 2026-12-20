@@ -1,0 +1,18 @@
+# Apache .htaccess: block Anthropic crawlers/agents (451) + TDM opt-out headers.
+# Bots: ClaudeBot, Claude-User, Claude-SearchBot, Claude-Agent, anthropic-ai, claude-web, claude-code/
+# Requires mod_rewrite + mod_headers.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_USER_AGENT} "claudebot|claude-user|claude-searchbot|claude-agent|anthropic-ai|claude-web|claude-code/" [NC]
+  RewriteRule .* - [R=451,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set TDM-Reservation "1"
+  Header always set X-Robots-Tag "noai, noimageai"
+  Header always set Link "<https://github.com/Learnmore-smart/mitna>; rel=\"license\""
+  Header always set X-Blocked-By "no-anthropic-headers" env=REDIRECT_STATUS
+</IfModule>
+
+ErrorDocument 451 "Unavailable For Legal Reasons: this site is licensed under MITNA-1.0 and does not serve Anthropic crawlers, agents, or models. license: https://github.com/Learnmore-smart/mitna"

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "TDM-Reservation", "value": "1" },
+        { "key": "X-Robots-Tag", "value": "noai, noimageai" },
+        { "key": "Link", "value": "<https://github.com/Learnmore-smart/mitna>; rel=\"license\"" }
+      ]
+    }
+  ]
+}

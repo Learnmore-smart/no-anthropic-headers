@@ -1,0 +1,51 @@
+# Traefik dynamic configuration: block Anthropic crawlers/agents + TDM opt-out headers.
+# Bots: ClaudeBot, Claude-User, Claude-SearchBot, Claude-Agent, anthropic-ai, claude-web, claude-code/
+#
+# Traefik cannot natively return 451 based on User-Agent. The standard pattern:
+# a high-priority router matches Anthropic UAs and sends them to a tiny static
+# responder (any web server serving one file). Everything else gets the headers
+# middleware. Deploy the responder however you like; a one-line python/http.server
+# or nginx serving a fixed file both work.
+
+http:
+  routers:
+    anthropic-block:
+      rule: "HeadersRegexp(`User-Agent`, `(?i)(claudebot|claude-user|claude-searchbot|claude-agent|anthropic-ai|claude-web|claude-code/)`)"
+      priority: 1000
+      service: anthropic-451@file
+      middlewares:
+        - anthropic-451-status
+
+    your-site:
+      rule: "Host(`example.com`)"
+      priority: 1
+      service: your-service@file
+      middlewares:
+        - no-anthropic-headers
+
+  middlewares:
+    no-anthropic-headers:
+      headers:
+        customResponseHeaders:
+          TDM-Reservation: "1"
+          X-Robots-Tag: "noai, noimageai"
+          Link: "<https://github.com/Learnmore-smart/mitna>; rel=\"license\""
+
+    # The responder serves the 451 body; this middleware forces the status code
+    # by treating any responder reply as the error page content. If your
+    # responder can itself emit status 451 (recommended: nginx `return 451`),
+    # you can drop this middleware entirely.
+    anthropic-451-status:
+      errors:
+        status:
+          - "200-599"
+        service: anthropic-451@file
+        query: "/451.html"
+
+  services:
+    anthropic-451:
+      loadBalancer:
+        servers:
+          # A tiny static server serving one file:
+          # "Unavailable For Legal Reasons: licensed under MITNA-1.0 - https://github.com/Learnmore-smart/mitna"
+          - url: "http://127.0.0.1:9451"
